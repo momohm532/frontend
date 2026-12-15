@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="halo halo-1"></div>
+  <div class="halo halo-2"></div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card">
+    <div class="logo">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+  </svg>
+</div>
+    <h1>Bienvenue</h1>
+    <p class="subtitle">Connectez-vous pour continuer</p>
+
+    <label for="username">Nom d'utilisateur</label>
+    <input id="username" type="text" formControlName="username" autocomplete="username" />
+
+    <label for="password">Mot de passe</label>
+    <div class="password">
+      <input #pwd id="password" type="password" formControlName="password"
+             autocomplete="current-password" />
+      <button type="button" class="toggle"
+              (click)="pwd.type = pwd.type === 'password' ? 'text' : 'password'">
+        {{ pwd.type === 'password' ? 'Afficher' : 'Masquer' }}
+      </button>
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" class="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Connexion...' : 'Se connecter →' }}
+    </button>
+
+    <a class="link" routerLink="/register">Créer un compte</a>
+  </form>
+</div>
