@@ -78,6 +78,30 @@ h1 {
   font-size: 1rem;
 }
 
+.logout {
+  margin-top: 28px;
+  padding: 13px 28px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(236, 72, 153, 0.45);
+}
+
+.logout:active {
+  transform: translateY(0);
+}
+
 @keyframes apparition {
   from {
     opacity: 0;
