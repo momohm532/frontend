@@ -1,5 +1,20 @@
-@if (prenom || nom) {
-  <h1>Bienvenue {{ prenom }} {{ nom }} !</h1>
-} @else {
-  <h1>Bienvenue, vous êtes connecté !</h1>
-}
+<div class="page">
+  <div class="card">
+    <div class="icon">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+      </svg>
+    </div>
+
+    <p class="badge">Connexion réussie</p>
+
+    @if (prenom || nom) {
+      <h1>Bienvenue<br /><span class="name">{{ prenom }} {{ nom }}</span></h1>
+    } @else {
+      <h1>Bienvenue,<br /><span class="name">vous êtes connecté !</span></h1>
+    }
+
+    <p class="sub">Content de vous revoir sur votre espace.</p>
+  </div>
+</div>
