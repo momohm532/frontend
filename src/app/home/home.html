@@ -1,2 +1,5 @@
-
-<h1>Bienvenue, vous êtes connecté !</h1>
+@if (prenom || nom) {
+  <h1>Bienvenue {{ prenom }} {{ nom }} !</h1>
+} @else {
+  <h1>Bienvenue, vous êtes connecté !</h1>
+}

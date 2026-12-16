@@ -19,14 +19,22 @@ export class AuthService {
     return this.http.post(`${this.API}/register`, data);
   }
 
-  login(username: string, password: string) {
+    login(username: string, password: string) {
     return this.http
-      .post<{ token: string }>(`${this.API}/login`, { username, password })
-      .pipe(tap(res => localStorage.setItem('token', res.token)));
+      .post<{ token: string; nom: string; prenom: string }>(`${this.API}/login`, { username, password })
+      .pipe(
+        tap(res => {
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('nom', res.nom ?? '');
+          localStorage.setItem('prenom', res.prenom ?? '');
+        })
+      );
   }
 
   logout() {
     localStorage.removeItem('token');
+    localStorage.removeItem('nom');
+    localStorage.removeItem('prenom');
   }
 
   get token() {
