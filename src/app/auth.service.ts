@@ -13,7 +13,7 @@ export interface RegisterData {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly API = 'http://localhost:8081/api/auth';
+  private readonly API = 'https://backend-bbu2.onrender.com/api/auth';
 
   register(data: RegisterData) {
     return this.http.post(`${this.API}/register`, data);
